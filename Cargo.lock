@@ -324,7 +324,7 @@ dependencies = [
 [[package]]
 name = "alloy-op-evm"
 version = "0.32.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -341,9 +341,8 @@ dependencies = [
 [[package]]
 name = "alloy-op-hardforks"
 version = "0.5.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
- "alloy-chains",
  "alloy-hardforks",
  "alloy-primitives",
  "auto_impl",
@@ -549,7 +548,6 @@ dependencies = [
  "derive_more",
  "ethereum_ssz",
  "ethereum_ssz_derive",
- "jsonwebtoken",
  "rand 0.8.6",
  "serde",
  "strum",
@@ -717,14 +715,8 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "df948f2f9530ed0325d789ad98aa08403aaeaf55ddd6eeaf0cda143e02afab39"
 dependencies = [
  "alloy-json-rpc",
- "alloy-rpc-types-engine",
  "alloy-transport",
- "http-body-util",
- "hyper",
- "hyper-tls",
- "hyper-util",
  "itertools 0.14.0",
- "jsonwebtoken",
  "reqwest",
  "serde_json",
  "tower",
@@ -1402,7 +1394,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b281d307588d634de920874890732659e2e7672f72b5e10e81badc1a8a83621e"
 dependencies = [
  "aws-lc-sys",
- "untrusted 0.7.1",
  "zeroize",
 ]
 
@@ -2504,21 +2495,6 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "77ce24cb58228fbb8aa041425bb1050850ac19177686ea6e0f41a70416f56fdb"
 
 [[package]]
-name = "foreign-types"
-version = "0.3.2"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f6f339eb8adc052cd2ca78910fda869aefa38d22d5cb648e6485e4d3fc06f3b1"
-dependencies = [
- "foreign-types-shared",
-]
-
-[[package]]
-name = "foreign-types-shared"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "00b0228411908ca8685dba7fc2cdd70ec9990a6e753e89b6ac91a84c40fbaf4b"
-
-[[package]]
 name = "form_urlencoded"
 version = "1.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2921,22 +2897,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "hyper-tls"
-version = "0.6.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "70206fc6890eaca9fde8a0bf71caa2ddfc9fe045ac9e5c70df101a7dbde866e0"
-dependencies = [
- "bytes",
- "http-body-util",
- "hyper",
- "hyper-util",
- "native-tls",
- "tokio",
- "tokio-native-tls",
- "tower-service",
-]
-
-[[package]]
 name = "hyper-util"
 version = "0.1.20"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2956,7 +2916,6 @@ dependencies = [
  "socket2",
  "system-configuration",
  "tokio",
- "tower-layer",
  "tower-service",
  "tracing",
  "windows-registry",
@@ -3293,23 +3252,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "jsonwebtoken"
-version = "10.3.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0529410abe238729a60b108898784df8984c87f6054c9c4fcacc47e4803c1ce1"
-dependencies = [
- "aws-lc-rs",
- "base64",
- "getrandom 0.2.17",
- "js-sys",
- "pem",
- "serde",
- "serde_json",
- "signature",
- "simple_asn1",
-]
-
-[[package]]
 name = "k256"
 version = "0.13.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -3346,7 +3288,7 @@ dependencies = [
 [[package]]
 name = "kona-cli"
 version = "0.3.2"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-chains",
  "alloy-primitives",
@@ -3366,7 +3308,7 @@ dependencies = [
 [[package]]
 name = "kona-client"
 version = "1.0.2"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3403,7 +3345,7 @@ dependencies = [
 [[package]]
 name = "kona-derive"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3425,7 +3367,7 @@ dependencies = [
 [[package]]
 name = "kona-driver"
 version = "0.4.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-evm",
@@ -3445,7 +3387,7 @@ dependencies = [
 [[package]]
 name = "kona-executor"
 version = "0.4.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3469,7 +3411,7 @@ dependencies = [
 [[package]]
 name = "kona-genesis"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-chains",
  "alloy-consensus",
@@ -3487,7 +3429,7 @@ dependencies = [
 [[package]]
 name = "kona-hardforks"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-eips",
  "alloy-primitives",
@@ -3502,7 +3444,7 @@ dependencies = [
 [[package]]
 name = "kona-host"
 version = "1.0.2"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3551,7 +3493,7 @@ dependencies = [
 [[package]]
 name = "kona-interop"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3572,12 +3514,12 @@ dependencies = [
 [[package]]
 name = "kona-macros"
 version = "0.1.2"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 
 [[package]]
 name = "kona-mpt"
 version = "0.3.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-primitives",
  "alloy-rlp",
@@ -3589,7 +3531,7 @@ dependencies = [
 [[package]]
 name = "kona-preimage"
 version = "0.3.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-primitives",
  "async-channel",
@@ -3603,7 +3545,7 @@ dependencies = [
 [[package]]
 name = "kona-proof"
 version = "0.3.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3640,7 +3582,7 @@ dependencies = [
 [[package]]
 name = "kona-proof-interop"
 version = "0.2.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3672,7 +3614,7 @@ dependencies = [
 [[package]]
 name = "kona-protocol"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloc-no-stdlib",
  "alloy-consensus",
@@ -3705,20 +3647,18 @@ dependencies = [
 [[package]]
 name = "kona-providers-alloy"
 version = "0.3.3"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
  "alloy-primitives",
  "alloy-provider",
- "alloy-rpc-client",
- "alloy-rpc-types-engine",
+ "alloy-rlp",
  "alloy-serde",
  "alloy-transport",
- "alloy-transport-http",
+ "alloy-trie",
  "async-trait",
  "c-kzg",
- "http-body-util",
  "kona-derive",
  "kona-genesis",
  "kona-interop",
@@ -3734,14 +3674,13 @@ dependencies = [
  "thiserror 2.0.18",
  "tokio",
  "tokio-tungstenite 0.28.0",
- "tower",
  "tracing",
 ]
 
 [[package]]
 name = "kona-providers-local"
 version = "0.1.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -3759,13 +3698,12 @@ dependencies = [
 [[package]]
 name = "kona-registry"
 version = "0.4.5"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-chains",
  "alloy-eips",
  "alloy-genesis",
  "alloy-hardforks",
- "alloy-op-hardforks",
  "alloy-primitives",
  "kona-genesis",
  "lazy_static",
@@ -3777,7 +3715,7 @@ dependencies = [
 [[package]]
 name = "kona-std-fpvm"
 version = "0.2.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "async-trait",
  "buddy_system_allocator",
@@ -4110,23 +4048,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "native-tls"
-version = "0.2.18"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "465500e14ea162429d264d44189adc38b199b62b1c21eea9f69e4b73cb03bbf2"
-dependencies = [
- "libc",
- "log",
- "openssl",
- "openssl-probe",
- "openssl-sys",
- "schannel",
- "security-framework",
- "security-framework-sys",
- "tempfile",
-]
-
-[[package]]
 name = "nom"
 version = "7.1.3"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -4306,7 +4227,7 @@ checksum = "384b8ab6d37215f3c5301a95a4accb5d64aa607f1fcb26a11b5303878451b4fe"
 [[package]]
 name = "op-alloy"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "op-alloy-consensus",
  "op-alloy-network",
@@ -4318,7 +4239,7 @@ dependencies = [
 [[package]]
 name = "op-alloy-consensus"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -4339,7 +4260,7 @@ dependencies = [
 [[package]]
 name = "op-alloy-network"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-network",
@@ -4352,7 +4273,7 @@ dependencies = [
 [[package]]
 name = "op-alloy-provider"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-network",
  "alloy-primitives",
@@ -4366,7 +4287,7 @@ dependencies = [
 [[package]]
 name = "op-alloy-rpc-types"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -4386,7 +4307,7 @@ dependencies = [
 [[package]]
 name = "op-alloy-rpc-types-engine"
 version = "2.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
@@ -4405,7 +4326,7 @@ dependencies = [
 [[package]]
 name = "op-revm"
 version = "20.0.0"
-source = "git+https://github.com/ethereum-optimism/optimism?rev=72fcf9479ea7ee1105b823d23da8bf58ba58136d#72fcf9479ea7ee1105b823d23da8bf58ba58136d"
+source = "git+https://github.com/ethereum-optimism/optimism?rev=66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1#66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1"
 dependencies = [
  "alloy-eips",
  "auto_impl",
@@ -4421,57 +4342,21 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c08d65885ee38876c4f86fa503fb49d7b507c2b62552df7c70b2fce627e06381"
 
 [[package]]
-name = "openssl"
-version = "0.10.81"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "77823a27f0babb03091cb9ed9ef80af3b39dbc82f97e8fa530374b7dafd87a45"
-dependencies = [
- "bitflags",
- "cfg-if",
- "foreign-types",
- "libc",
- "openssl-macros",
- "openssl-sys",
-]
-
-[[package]]
-name = "openssl-macros"
-version = "0.1.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a948666b637a0f465e8564c73e89d4dde00d72d4d473cc972f390fc3dcee7d9c"
-dependencies = [
- "proc-macro2",
- "quote",
- "syn 2.0.117",
-]
-
-[[package]]
 name = "openssl-probe"
 version = "0.2.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "7c87def4c32ab89d880effc9e097653c8da5d6ef28e6b539d313baaacfbafcbe"
 
 [[package]]
-name = "openssl-sys"
-version = "0.9.117"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b47e7e6bb2c38cd930d25a23b40fa52e068c10e85f3e03a7f5ba5aaca5713695"
-dependencies = [
- "cc",
- "libc",
- "pkg-config",
- "vcpkg",
-]
-
-[[package]]
 name = "optimism-derivation"
 version = "0.1.1"
-source = "git+https://github.com/datachainlab/optimism-elc?rev=v0.4.3#cef50f77b82f385615636db33566cf403099a230"
+source = "git+https://github.com/datachainlab/optimism-elc?rev=5b555052b430d259eb3493ced04db012a06ac89d#5b555052b430d259eb3493ced04db012a06ac89d"
 dependencies = [
  "alloy-consensus",
  "alloy-eips",
  "alloy-op-evm",
  "alloy-primitives",
+ "alloy-rlp",
  "ark-ff 0.5.0",
  "async-trait",
  "hashbrown 0.16.1",
@@ -4480,8 +4365,10 @@ dependencies = [
  "kona-driver",
  "kona-executor",
  "kona-genesis",
+ "kona-interop",
  "kona-preimage",
  "kona-proof",
+ "kona-proof-interop",
  "kona-registry",
  "kzg-rs",
  "prost",
@@ -4497,6 +4384,7 @@ name = "optimism-preimage-maker"
 version = "0.2.0"
 dependencies = [
  "alloy-primitives",
+ "alloy-provider",
  "anyhow",
  "axum",
  "base64",
@@ -4505,9 +4393,13 @@ dependencies = [
  "kona-client",
  "kona-genesis",
  "kona-host",
+ "kona-interop",
  "kona-preimage",
  "kona-proof",
+ "kona-proof-interop",
+ "kona-providers-alloy",
  "kona-registry",
+ "op-alloy-network",
  "optimism-derivation",
  "prost",
  "reqwest",
@@ -4747,16 +4639,6 @@ name = "paste"
 version = "1.0.15"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "57c0d7b74b563b49d38dae00a0c37d4d6de9b432382b2892f0574ddcae73fd0a"
-
-[[package]]
-name = "pem"
-version = "3.0.6"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1d30c53c26bc5b31a98cd02d20f25a7c8567146caf63ed593a9d87b2775291be"
-dependencies = [
- "base64",
- "serde_core",
-]
 
 [[package]]
 name = "percent-encoding"
@@ -5656,7 +5538,7 @@ dependencies = [
  "cfg-if",
  "getrandom 0.2.17",
  "libc",
- "untrusted 0.9.0",
+ "untrusted",
  "windows-sys 0.52.0",
 ]
 
@@ -5848,7 +5730,7 @@ dependencies = [
  "aws-lc-rs",
  "ring",
  "rustls-pki-types",
- "untrusted 0.9.0",
+ "untrusted",
 ]
 
 [[package]]
@@ -6293,18 +6175,6 @@ checksum = "77549399552de45a898a580c1b41d445bf730df867cc44e6c0233bbc4b8329de"
 dependencies = [
  "digest 0.10.7",
  "rand_core 0.6.4",
-]
-
-[[package]]
-name = "simple_asn1"
-version = "0.6.4"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0d585997b0ac10be3c5ee635f1bab02d512760d14b7c468801ac8a01d9ae5f1d"
-dependencies = [
- "num-bigint 0.4.6",
- "num-traits",
- "thiserror 2.0.18",
- "time",
 ]
 
 [[package]]
@@ -6821,16 +6691,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "tokio-native-tls"
-version = "0.3.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "bbae76ab933c85776efabc971569dd6119c580d8f5d448769dec1764bf796ef2"
-dependencies = [
- "native-tls",
- "tokio",
-]
-
-[[package]]
 name = "tokio-rustls"
 version = "0.26.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -7193,12 +7053,6 @@ name = "unsigned-varint"
 version = "0.8.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "eb066959b24b5196ae73cb057f45598450d2c5f71460e98c49b738086eff9c06"
-
-[[package]]
-name = "untrusted"
-version = "0.7.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "a156c684c91ea7d62626509bce3cb4e1d9ed5c4d978f7b4352658f96a4c26b4a"
 
 [[package]]
 name = "untrusted"

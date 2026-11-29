@@ -2,7 +2,7 @@
 
 use crate::derivation::host::single::config::Config;
 use crate::derivation::host::single::local_kv::LocalKeyValueStore;
-use crate::derivation::host::single::trace::{encode_to_bytes, TracingKeyValueStore};
+use crate::derivation::host::trace::{encode_to_bytes, TracingKeyValueStore};
 use alloy_primitives::B256;
 use anyhow::Result;
 use kona_genesis::{L1ChainConfig, RollupConfig};
