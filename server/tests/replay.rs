@@ -58,7 +58,11 @@ async fn replay_collected_preimages() {
             .unwrap()
             .super_root;
 
-        let raw = std::fs::read(format!("{preimage_dir}/{name}")).unwrap();
+        // The collector's purger may drop a file between listing and reading it.
+        let Ok(raw) = std::fs::read(format!("{preimage_dir}/{name}")) else {
+            println!("{name}: purged while replaying, skipping");
+            continue;
+        };
         let oracle: MemoryOracleClient = Preimages::decode(raw.as_slice())
             .unwrap()
             .preimages
