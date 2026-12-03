@@ -97,6 +97,8 @@ jobs:
         run: make server-up &
       - name: Wait for chain to get ready
         run: make wait
+      - name: Wait for the first preimage
+        run: make wait-preimage
       - name: Test
         run: make test
       - name: Stop devnet

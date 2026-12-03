@@ -15,6 +15,10 @@ status:
 wait:
 	./scripts/wait.sh
 
+.PHONY: wait-preimage
+wait-preimage:
+	./scripts/wait_preimage.sh
+
 .PHONY: server-up
 server-up:
 	$(MAKE) _server-up PREIMAGE_DISTANCE=50
