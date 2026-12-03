@@ -56,7 +56,7 @@ _server-up:
 test:
 	@SUPERNODE_PORT=$$(jq -r '.supernodePort' hostPort.json);\
 	TARGET_CHAIN_ID=$$(jq -r '.chains[0].chainId' hostPort.json);\
-	SUPERNODE_ADDR=http://localhost:$$SUPERNODE_PORT TARGET_CHAIN_ID=$$TARGET_CHAIN_ID cargo test --features=minimal --manifest-path=./server/Cargo.toml
+	SUPERNODE_ADDR=http://localhost:$$SUPERNODE_PORT TARGET_CHAIN_ID=$$TARGET_CHAIN_ID cargo test --release --features=minimal --manifest-path=./server/Cargo.toml
 
 .PHONY: inspect
 inspect:
