@@ -26,7 +26,6 @@ kona-preimage = { workspace = true, features = ["std"] }
 kona-genesis = { workspace = true, features = ["std", "serde"] }
 kona-registry = { workspace = true }
 kona-interop = { workspace = true, features = ["serde"] }
-kona-proof-interop = { workspace = true }
 kona-providers-alloy = { workspace = true }
 
 # Alloy

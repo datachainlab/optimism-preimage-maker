@@ -4396,7 +4396,6 @@ dependencies = [
  "kona-interop",
  "kona-preimage",
  "kona-proof",
- "kona-proof-interop",
  "kona-providers-alloy",
  "kona-registry",
  "op-alloy-network",

@@ -1,10 +1,10 @@
 //! These tests are required to run the preimage server.
 
-use optimism_derivation::derivation::Derivation;
+use optimism_derivation::interop::InteropDerivation;
 use optimism_derivation::oracle::MemoryOracleClient;
 use optimism_derivation::types::Preimages;
 use optimism_preimage_maker::client::beacon_client::LightClientFinalityUpdateResponse;
-use optimism_preimage_maker::client::l2_client::{HttpL2Client, L2Client};
+use optimism_preimage_maker::client::supernode_client::{HttpSupernodeClient, SupernodeClient};
 use optimism_preimage_maker::data::finalized_l1_repository::FinalizedL1Data;
 use optimism_preimage_maker::data::preimage_repository::PreimageMetadata;
 use optimism_preimage_maker::web::{
@@ -16,6 +16,8 @@ use tracing_subscriber::filter;
 use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::util::SubscriberInitExt;
 
+const VERIFY_COUNT: usize = 3;
+
 pub fn init() {
     let filter = filter::EnvFilter::from_default_env().add_directive("info".parse().unwrap());
     let _ = tracing_subscriber::registry()
@@ -24,48 +26,50 @@ pub fn init() {
         .try_init();
 }
 
-pub fn get_l2_client() -> HttpL2Client {
-    let op_node_addr = env::var("L2_ROLLUP_ADDR").unwrap();
-    let op_geth_addr = env::var("L2_GETH_ADDR").unwrap();
-    tracing::info!(
-        "Starting with op_node_addr: {} op_geth_addr: {}",
-        op_node_addr,
-        op_geth_addr
-    );
-    HttpL2Client::new(
-        op_node_addr,
-        op_geth_addr,
-        std::time::Duration::from_secs(30),
-    )
+pub fn get_supernode_client() -> HttpSupernodeClient {
+    let addr = env::var("SUPERNODE_ADDR").unwrap();
+    tracing::info!("Starting with supernode_addr: {}", addr);
+    HttpSupernodeClient::new(addr, std::time::Duration::from_secs(30))
 }
 
+pub fn target_chain_id() -> u64 {
+    env::var("TARGET_CHAIN_ID").unwrap().parse().unwrap()
+}
+
+async fn super_root_at(client: &HttpSupernodeClient, timestamp: u64) -> alloy_primitives::B256 {
+    client
+        .super_root_at(timestamp)
+        .await
+        .unwrap()
+        .data
+        .unwrap_or_else(|| panic!("no super root at {timestamp}"))
+        .super_root
+}
+
+/// Replays a collected preimage through the light client's derivation.
+///
+/// The host answers output root lookups for one super root timestamp per run, so the preimages
+/// are collected one step at a time while the light client runs the whole range in one loop.
+/// This checks that what the stepped collection gathered is what the single loop asks for.
 pub async fn derivation_in_light_client(
-    l2_client: &HttpL2Client,
+    supernode: &HttpSupernodeClient,
     preimages: Preimages,
     metadata: PreimageMetadata,
 ) {
-    let agreed_l2_output_root = l2_client
-        .output_root_at(metadata.agreed)
-        .await
-        .unwrap()
-        .output_root;
-    let claimed_l2_output_root = l2_client
-        .output_root_at(metadata.claimed)
-        .await
-        .unwrap()
-        .output_root;
-    let chain_id = l2_client.chain_id().await.unwrap();
+    let agreed_pre_state = super_root_at(supernode, metadata.agreed).await;
+    let claimed_post_state = super_root_at(supernode, metadata.claimed).await;
 
     let oracle = MemoryOracleClient::try_from(preimages.preimages).unwrap();
-    let derivation = Derivation::new(
+    let derivation = InteropDerivation::new(
         metadata.l1_head,
-        agreed_l2_output_root,
-        claimed_l2_output_root,
+        agreed_pre_state,
+        claimed_post_state,
         metadata.claimed,
     );
     tracing::info!("start derivation {:?}", derivation);
 
-    let result = derivation.verify(chain_id, oracle);
+    // `verify` only wraps this in the light client's own executor.
+    let result = derivation.run(target_chain_id(), oracle).await;
     match result {
         Ok(h) => tracing::info!("Derivation verified successfully {:? }", h),
         Err(e) => {
@@ -78,8 +82,7 @@ pub async fn derivation_in_light_client(
 #[tokio::test(flavor = "multi_thread")]
 pub async fn test_derivation_success() {
     init();
-    let l2_client = get_l2_client();
-    const INITIAL_CLAIMED: u64 = 53;
+    let supernode = get_supernode_client();
     let client = reqwest::Client::new();
     let root_path = "http://localhost:10080";
     let latest_metadata: PreimageMetadata = client
@@ -94,7 +97,7 @@ pub async fn test_derivation_success() {
         .post(format!("{root_path}/list_metadata"))
         .json(&ListMetadataRequest {
             lt_claimed: latest_metadata.claimed + 1,
-            gt_claimed: INITIAL_CLAIMED,
+            gt_claimed: 1,
         })
         .send()
         .await
@@ -104,8 +107,9 @@ pub async fn test_derivation_success() {
         .unwrap();
     assert!(!metadata_list.is_empty(), "No metadata found");
 
-    for metadata in metadata_list {
-        assert!(metadata.claimed > INITIAL_CLAIMED);
+    // Newest first, and only a few: one interop derivation takes minutes, and the server purges
+    // entries while the test is still running.
+    for metadata in metadata_list.into_iter().rev().take(VERIFY_COUNT) {
         assert!(metadata.claimed < latest_metadata.claimed + 1);
 
         // Assert finalized l1
@@ -143,6 +147,6 @@ pub async fn test_derivation_success() {
             .unwrap();
 
         let preimages = Preimages::decode(preimage_bytes).unwrap();
-        derivation_in_light_client(&l2_client, preimages, metadata).await;
+        derivation_in_light_client(&supernode, preimages, metadata).await;
     }
 }

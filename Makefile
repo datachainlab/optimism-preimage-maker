@@ -54,9 +54,9 @@ _server-up:
 
 .PHONY: test
 test:
-	@L2_ROLLUP_PORT=$$(jq -r '.chains[0].rollupPort' hostPort.json);\
-	L2_GETH_PORT=$$(jq -r '.chains[0].gethPort' hostPort.json);\
-	L2_ROLLUP_ADDR=http://localhost:$$L2_ROLLUP_PORT L2_GETH_ADDR=http://localhost:$$L2_GETH_PORT cargo test --features=minimal --manifest-path=./server/Cargo.toml
+	@SUPERNODE_PORT=$$(jq -r '.supernodePort' hostPort.json);\
+	TARGET_CHAIN_ID=$$(jq -r '.chains[0].chainId' hostPort.json);\
+	SUPERNODE_ADDR=http://localhost:$$SUPERNODE_PORT TARGET_CHAIN_ID=$$TARGET_CHAIN_ID cargo test --features=minimal --manifest-path=./server/Cargo.toml
 
 .PHONY: inspect
 inspect:

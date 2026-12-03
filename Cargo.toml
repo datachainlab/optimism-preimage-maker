@@ -21,7 +21,6 @@ kona-preimage = {git="https://github.com/ethereum-optimism/optimism", rev= "66df
 kona-genesis = { git="https://github.com/ethereum-optimism/optimism", rev= "66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1", default-features = false }
 kona-registry = { git="https://github.com/ethereum-optimism/optimism", rev= "66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1", default-features = false }
 kona-interop = { git="https://github.com/ethereum-optimism/optimism", rev= "66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1", default-features = false }
-kona-proof-interop = { git="https://github.com/ethereum-optimism/optimism", rev= "66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1", default-features = false }
 kona-providers-alloy = { git="https://github.com/ethereum-optimism/optimism", rev= "66dffd81bd4a1f2ccf87cc1f6ab73fcacc4a1cc1", default-features = false }
 
 # Alloy
