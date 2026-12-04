@@ -4,19 +4,20 @@ SED = $(shell which gsed 2>/dev/null || echo sed)
 set-port:
 	scripts/port.sh
 	scripts/get_l1_config.sh
-
-.PHONY: set-port-fixed
-set-port-fixed:
-	echo "{\"l1BeaconPort\": 9596, \"l1GethPort\": 8545, \"l2RollupPort\": 9545, \"l2GethPort\": 8546}" | jq > hostPort.json
+	scripts/get_depset.sh
 
 .PHONY: status
 status:
-	@PORT=$$(jq -r '.l2RollupPort' hostPort.json);\
-	curl -X POST localhost:$$PORT -d '{"method":"optimism_syncStatus", "jsonrpc": "2.0", "id":1, "params":[]}' -H "Content-Type: application/json" | jq .result
+	@PORT=$$(jq -r '.supernodePort' hostPort.json);\
+	curl -X POST localhost:$$PORT -d '{"method":"superroot_atTimestamp", "jsonrpc": "2.0", "id":1, "params":["0xffffffff"]}' -H "Content-Type: application/json" | jq .result
 
 .PHONY: wait
 wait:
 	./scripts/wait.sh
+
+.PHONY: wait-preimage
+wait-preimage:
+	./scripts/wait_preimage.sh
 
 .PHONY: server-up
 server-up:
@@ -30,27 +31,36 @@ server-up-long:
 _server-up:
 	mkdir -p .preimage && true
 	mkdir -p .finalized_l1 && true
-	@L2_ROLLUP_PORT=$$(jq -r '.l2RollupPort' hostPort.json);\
-	L2_GETH_PORT=$$(jq -r '.l2GethPort' hostPort.json);\
+	@ROLLUPS=$$(jq -r '[.chains[] | "http://localhost:\(.rollupPort)"] | join(",")' hostPort.json);\
+	L2S=$$(jq -r '[.chains[] | "http://localhost:\(.gethPort)"] | join(",")' hostPort.json);\
+	TARGET_CHAIN_ID=$$(jq -r '.chains[0].chainId' hostPort.json);\
+	SUPERNODE_PORT=$$(jq -r '.supernodePort' hostPort.json);\
 	L1_GETH_PORT=$$(jq -r '.l1GethPort' hostPort.json);\
 	L1_BEACON_PORT=$$(jq -r '.l1BeaconPort' hostPort.json);\
 	L1_CHAIN_CONFIG=$$(cat l1_chain_config.json | base64 -w 0);\
+	DEPENDENCY_SET=$$(cat depset.json | base64 -w 0);\
+	INITIAL_CLAIMED=$$(curl -s -X POST localhost:$$SUPERNODE_PORT -H 'Content-Type: application/json' \
+		-d '{"jsonrpc":"2.0","id":1,"method":"superroot_atTimestamp","params":["0xffffffff"]}' \
+		| jq -r '.result.finalized_timestamp');\
 	cargo run --release --features=minimal --bin=optimism-preimage-maker -- \
-		--rollup=http://localhost:$$L2_ROLLUP_PORT \
-		--l2=http://localhost:$$L2_GETH_PORT \
+		--rollups=$$ROLLUPS \
+		--l2s=$$L2S \
+		--supernode=http://localhost:$$SUPERNODE_PORT \
+		--target-chain-id=$$TARGET_CHAIN_ID \
 		--l1=http://localhost:$$L1_GETH_PORT \
 		--beacon=http://localhost:$$L1_BEACON_PORT \
 		--l1-chain-config=$$L1_CHAIN_CONFIG \
-		--initial-claimed-l2=53 \
+		--dependency-set=$$DEPENDENCY_SET \
+		--initial-claimed-l2-timestamp=$$INITIAL_CLAIMED \
 		--ttl=1800 \
 		--preimage-distance=$(PREIMAGE_DISTANCE) \
 		--purger-interval-seconds=100
 
 .PHONY: test
 test:
-	@L2_ROLLUP_PORT=$$(jq -r '.l2RollupPort' hostPort.json);\
-	L2_GETH_PORT=$$(jq -r '.l2GethPort' hostPort.json);\
-	L2_ROLLUP_ADDR=http://localhost:$$L2_ROLLUP_PORT L2_GETH_ADDR=http://localhost:$$L2_GETH_PORT cargo test --features=minimal --manifest-path=./server/Cargo.toml
+	@SUPERNODE_PORT=$$(jq -r '.supernodePort' hostPort.json);\
+	TARGET_CHAIN_ID=$$(jq -r '.chains[0].chainId' hostPort.json);\
+	SUPERNODE_ADDR=http://localhost:$$SUPERNODE_PORT TARGET_CHAIN_ID=$$TARGET_CHAIN_ID cargo test --release --features=minimal --manifest-path=./server/Cargo.toml
 
 .PHONY: inspect
 inspect:

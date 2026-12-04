@@ -1,6 +1,6 @@
 #!/bin/bash
 
-PORT=$(jq -r '.l2RollupPort' hostPort.json)
+PORT=$(jq -r '.chains[0].rollupPort' hostPort.json)
 
 for i in {1..150}
 do

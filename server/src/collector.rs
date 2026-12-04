@@ -52,7 +52,7 @@ impl DerivationDriver for RealDerivationDriver {
 ///
 /// Each batch element is exactly `distance` in size.
 /// Returns an empty vector if there is not enough distance to `finalized_l2`.
-fn build_batch(
+pub(crate) fn build_batch(
     latest_l2: u64,
     finalized_l2: u64,
     distance: u64,
@@ -224,13 +224,40 @@ where
         &self,
         sync_status: &SyncStatus,
     ) -> Option<(B256, FinalizedL1Data)> {
+        get_l1_head_and_finalized_data(
+            self.beacon_client.as_ref(),
+            self.l1_client.as_ref(),
+            sync_status.finalized_l1.number,
+        )
+        .await
+    }
+}
+
+/// Asynchronously retrieves the latest finalized L1 block hash and finalized L1 data for derivation.
+///
+/// This function communicates with the beacon client to fetch the latest finalized L1 block data
+/// and the corresponding light client update for the period.
+///
+/// - The function fetches the raw `finality` update from the beacon client.
+/// - It validates that the block is not outdated compared to `sync_finalized_l1_number`.
+/// - In case the retrieved block number is outdated, it waits for a small delay (10 seconds) and retries.
+/// - Fetches the light client update for the period corresponding to the finalized slot.
+/// - Logs error or warning messages when issues occur.
+/// - If successful, returns the L1 block's hash and `FinalizedL1Data` containing the finality update,
+///   light client update, and period.
+pub(crate) async fn get_l1_head_and_finalized_data<B: BeaconClient, E: L1Client>(
+    beacon_client: &B,
+    l1_client: &E,
+    sync_finalized_l1_number: u64,
+) -> Option<(B256, FinalizedL1Data)> {
+    {
         let mut attempts_count = 0u32;
         let (finalized_l1_data, finality_update) = loop {
             attempts_count += 1;
 
             // Get finalized L1 data
             let (finalized_l1_data, finality_update, light_client_update) =
-                match self.beacon_client.get_finalized_l1_data().await {
+                match beacon_client.get_finalized_l1_data().await {
                     Ok(result) => result,
                     Err(e) => {
                         error!("Failed to get finalized L1 data from beacon client {:?}", e);
@@ -269,8 +296,7 @@ where
 
             // Check block_number against sync_status
             let execution_block_hash = finality_update.data.finalized_header.execution_block_hash;
-            let block_number = match self
-                .l1_client
+            let block_number = match l1_client
                 .get_block_number_by_hash(execution_block_hash)
                 .await
             {
@@ -286,11 +312,11 @@ where
                 }
             };
 
-            if block_number < sync_status.finalized_l1.number {
+            if block_number < sync_finalized_l1_number {
                 warn_or_error!(
                     attempts_count,
                     "finality_l1 block_number={} delayed (sync_status expects {}), attempts={}, retrying...",
-                    block_number, sync_status.finalized_l1.number, attempts_count
+                    block_number, sync_finalized_l1_number, attempts_count
                 );
                 time::sleep(time::Duration::from_secs(10)).await;
                 continue;
@@ -326,7 +352,17 @@ where
 
         Some((l1_head_hash, finalized_l1_data))
     }
+}
 
+impl<T, F, L, B, D, E> PreimageCollector<T, F, L, B, D, E>
+where
+    T: PreimageRepository,
+    F: FinalizedL1Repository,
+    L: L2Client,
+    B: BeaconClient,
+    D: DerivationDriver,
+    E: L1Client,
+{
     /// Performs parallel collection of data within a specified range, processes it using multiple
     /// asynchronous tasks, and commits the resulting batch.
     ///
